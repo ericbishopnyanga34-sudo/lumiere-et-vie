@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- BALISES META SEO -->
+    <title>Bibliothèque d'Apprentissage | Lumière et Vie</title>
+    <meta name="description" content="Explorez nos thématiques approfondies mois après mois. Accédez à une riche bibliothèque d'enseignements pour votre croissance spirituelle.">
+    
+    <!-- POLICES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- TAILWIND CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        lecture: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#7C3AED',
+                        primaryLight: '#A78BFA',
+                        primaryLighter: '#DDD6FE',
+                        primaryBg: '#F5F3FF',
+                        blueAccent: '#6366F1',
+                        blueLight: '#818CF8',
+                        softBg: '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .lang-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background-color: #7C3AED;
+            color: white;
+            font-weight: 600;
+        }
+        .lang-btn:not(.active):hover {
+            background-color: #DDD6FE;
+            color: #7C3AED;
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #7C3AED;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .social-link {
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .course-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+            border-color: #7C3AED;
+        }
+
+        .course-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #7C3AED;
+            opacity: 0.08;
+            line-height: 1;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-softBg text-slate-900 font-lecture antialiased">
+
+    <!-- HEADER -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between border-b border-stone-200/80 sticky top-0 bg-softBg/90 backdrop-blur-sm z-50">
+        
+        <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-gradient-to-br from-primaryLight to-primary rounded-lg flex items-center justify-center shadow-md">
+                <i class="fas fa-book-open text-white text-lg"></i>
+            </div>
+            <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wider text-slate-900">
+                LUMIÈRE <span class="text-primary">&</span> VIE
+            </span>
+        </a>
+
+        <div class="flex items-center gap-4 sm:gap-6">
+            <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-500">
+                <a href="index.html" class="nav-link hover:text-slate-900" data-i18n="nav-home">Accueil</a>
+                <a href="contact.html" class="nav-link hover:text-slate-900" data-i18n="nav-contact">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-1 bg-gray-50 rounded-full p-1 shadow-inner border-l border-stone-200/60 pl-2 sm:pl-3">
+                <button class="lang-btn active px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest transition-all duration-300" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                <button class="lang-btn px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest transition-all duration-300" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest transition-all duration-300" data-lang="es" onclick="setLanguage('es')">ES</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FIL D'ARIANE -->
+    <nav class="bg-primaryBg py-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center gap-2 text-sm text-stone-500">
+                <a href="index.html" class="hover:text-primary transition-colors">
+                    <i class="fas fa-home mr-1"></i>
+                    <span data-i18n="breadcrumb-home">Accueil</span>
+                </a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-primary font-medium" data-i18n="breadcrumb-current">Bibliothèque d'Apprentissage</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION HÉRO -->
+    <section class="bg-gradient-to-br from-primaryBg to-white py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center px-4 py-2 bg-primary/10 rounded-full border border-primary/20 mb-6">
+                <i class="fas fa-book-open text-primary mr-2"></i>
+                <span class="text-sm font-medium text-primary" data-i18n="hero-badge">Bibliothèque d'Apprentissage</span>
+            </div>
+            
+            <h1 class="font-editorial text-4xl md:text-5xl font-light text-slate-900 mb-6" data-i18n="hero-title">
+                Explorez nos Enseignements
+            </h1>
+            
+            <p class="text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto" data-i18n="hero-subtitle">
+                Des thématiques approfondies pour nourrir votre esprit et transformer votre vie spirituelle. Choisissez un cours et commencez à lire.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION LISTE DES COURS -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+        
+        <div class="space-y-5">
+            
+            <!-- Cours 1 -->
+            <a href="bibliotheque-cours.html?cours=prix-onction" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">01</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-1-titre">07 Prix à payer pour porter une grande onction</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 2 -->
+            <a href="bibliotheque-cours.html?cours=vie-de-priere" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">02</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-2-titre">07 Choses qui tuent ta vie de prière</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 3 -->
+            <a href="bibliotheque-cours.html?cours=exaucement-prieres" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">03</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-3-titre">Ce qui empêche l'exaucement des prières</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 4 -->
+            <a href="bibliotheque-cours.html?cours=cles-longevite" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">04</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-4-titre">Les clés de la longévité dans la destinée</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 5 -->
+            <a href="bibliotheque-cours.html?cours=habitudes-matinales" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">05</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-5-titre">05 Habitudes matinales qui vont changer tes résultats</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 6 -->
+            <a href="bibliotheque-cours.html?cours=niveaux-consecration" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">06</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-6-titre">Les 05 niveaux de la consécration</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 7 -->
+            <a href="bibliotheque-cours.html?cours=dangers-diriger" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">07</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-7-titre">Les dangers de diriger sans être transformé</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 8 -->
+            <a href="bibliotheque-cours.html?cours=batailles-ministere" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">08</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-8-titre">Les 10 batailles à remporter pour un ministère florissant</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 9 -->
+            <a href="bibliotheque-cours.html?cours=investir-spirituel" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">09</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-9-titre">Façons d'investir dans ta vie spirituelle cette année</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 10 -->
+            <a href="bibliotheque-cours.html?cours=developper-prophetic" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">10</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-10-titre">05 Choses à faire pour développer le prophétic</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 11 -->
+            <a href="bibliotheque-cours.html?cours=rien-t-arreter" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">11</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-11-titre">Si tu fais ces choses rien ne pourra t'arrêter</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 12 -->
+            <a href="bibliotheque-cours.html?cours=connexion-destinee" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">12</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-12-titre">05 Types de connexion de destinée et leur importance</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 13 -->
+            <a href="bibliotheque-cours.html?cours=impact-manifestation" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">13</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-13-titre">Pourquoi votre impact ne se manifeste pas malgré vos prières et jeûnes</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 14 -->
+            <a href="bibliotheque-cours.html?cours=satan-combat-priere" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">14</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-14-titre">03 Raisons pour lesquels Satan combat ta vie de prière</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 15 -->
+            <a href="bibliotheque-cours.html?cours=amitie-fiancailles-mariage" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">15</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-15-titre">Le processus de l'amitié, des fiançailles et du mariage</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 16 -->
+            <a href="bibliotheque-cours.html?cours=attendre-benediction" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">16</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-16-titre">Comment un enfant de Dieu doit attendre sa bénédiction</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 17 -->
+            <a href="bibliotheque-cours.html?cours=choses-gagner" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">17</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-17-titre">Les choses qui te feront gagner</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 18 -->
+            <a href="bibliotheque-cours.html?cours=batailles-invisibles" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">18</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-18-titre">Comment gagner les batailles invisibles de ma destinée</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+            <!-- Cours 19 -->
+            <a href="bibliotheque-cours.html?cours=peur-d-aimer" class="course-card reveal block bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-100">
+                <div class="course-number">19</div>
+                <div class="relative">
+                    <h2 class="font-editorial text-xl md:text-2xl font-semibold text-slate-900 mb-3" data-i18n="cours-19-titre">Quand on est guéri mais on a tout de même peur d'aimer</h2>
+                    <span class="inline-flex items-center text-primary text-sm font-medium"><span data-i18n="read-btn">Commencer à lire</span> <i class="fas fa-arrow-right ml-2"></i></span>
+                </div>
+            </a>
+            
+        </div>
+        
+    </section>
+
+    <!-- SECTION VERSET -->
+    <section class="bg-primaryBg py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <i class="fas fa-quote-left text-4xl text-primaryLight opacity-60 mb-6"></i>
+            <blockquote class="font-editorial text-2xl md:text-3xl text-slate-900 italic leading-relaxed mb-6">
+                "Que ce livre de la loi ne s'éloigne point de ta bouche ; médite-le jour et nuit."
+            </blockquote>
+            <cite class="text-primary text-lg font-medium">Josué 1:8</cite>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-200/80 py-8 bg-white/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs font-medium text-stone-400 tracking-widest uppercase mb-4" data-i18n="footer-title">
+                Restez connecté avec nous
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 flex-wrap">
+                <a href="https://wa.me/237690185009" target="_blank" class="social-link w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fab fa-whatsapp text-xl mr-3"></i> WhatsApp
+                </a>
+                <a href="https://facebook.com/missionnairenyanga" target="_blank" class="social-link w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#1877F2] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fab fa-facebook-f text-xl mr-3"></i> Facebook
+                </a>
+                <a href="mailto:zacharienyangaleking@gmail.com" class="social-link w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-envelope text-xl mr-3"></i> Email
+                </a>
+            </div>
+
+            <p class="mt-6 text-xs text-stone-400">
+                &copy; 2026 <span class="font-semibold">LUMIÈRE &amp; VIE</span> — Tous droits réservés
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // MULTILINGUE
+        // ============================================
+        const translations = {
+            fr: {
+                'nav-home': 'Accueil',
+                'nav-contact': 'Contact',
+                'breadcrumb-home': 'Accueil',
+                'breadcrumb-current': 'Bibliothèque d\'Apprentissage',
+                'hero-badge': 'Bibliothèque d\'Apprentissage',
+                'hero-title': 'Explorez nos Enseignements',
+                'hero-subtitle': 'Des thématiques approfondies pour nourrir votre esprit et transformer votre vie spirituelle. Choisissez un cours et commencez à lire.',
+                'read-btn': 'Commencer à lire',
+                'footer-title': 'Restez connecté avec nous',
+                'cours-1-titre': '07 Prix à payer pour porter une grande onction',
+                'cours-2-titre': '07 Choses qui tuent ta vie de prière',
+                'cours-3-titre': 'Ce qui empêche l\'exaucement des prières',
+                'cours-4-titre': 'Les clés de la longévité dans la destinée',
+                'cours-5-titre': '05 Habitudes matinales qui vont changer tes résultats',
+                'cours-6-titre': 'Les 05 niveaux de la consécration',
+                'cours-7-titre': 'Les dangers de diriger sans être transformé',
+                'cours-8-titre': 'Les 10 batailles à remporter pour un ministère florissant',
+                'cours-9-titre': 'Façons d\'investir dans ta vie spirituelle cette année',
+                'cours-10-titre': '05 Choses à faire pour développer le prophétic',
+                'cours-11-titre': 'Si tu fais ces choses rien ne pourra t\'arrêter',
+                'cours-12-titre': '05 Types de connexion de destinée et leur importance',
+                'cours-13-titre': 'Pourquoi votre impact ne se manifeste pas malgré vos prières et jeûnes',
+                'cours-14-titre': '03 Raisons pour lesquels Satan combat ta vie de prière',
+                'cours-15-titre': 'Le processus de l\'amitié, des fiançailles et du mariage',
+                'cours-16-titre': 'Comment un enfant de Dieu doit attendre sa bénédiction',
+                'cours-17-titre': 'Les choses qui te feront gagner',
+                'cours-18-titre': 'Comment gagner les batailles invisibles de ma destinée',
+                'cours-19-titre': 'Quand on est guéri mais on a tout de même peur d\'aimer'
+            },
+            en: {
+                'nav-home': 'Home',
+                'nav-contact': 'Contact',
+                'breadcrumb-home': 'Home',
+                'breadcrumb-current': 'Learning Library',
+                'hero-badge': 'Learning Library',
+                'hero-title': 'Explore our Teachings',
+                'hero-subtitle': 'In-depth topics to nourish your spirit and transform your spiritual life. Choose a course and start reading.',
+                'read-btn': 'Start reading',
+                'footer-title': 'Stay connected with us',
+                'cours-1-titre': '07 Prices to pay for a great anointing',
+                'cours-2-titre': '07 Things that kill your prayer life',
+                'cours-3-titre': 'What prevents prayers from being answered',
+                'cours-4-titre': 'Keys to longevity in destiny',
+                'cours-5-titre': '05 Morning habits that will change your results',
+                'cours-6-titre': 'The 05 levels of consecration',
+                'cours-7-titre': 'The dangers of leading without being transformed',
+                'cours-8-titre': 'The 10 battles to win for a flourishing ministry',
+                'cours-9-titre': 'Ways to invest in your spiritual life this year',
+                'cours-10-titre': '05 Things to do to develop the prophetic',
+                'cours-11-titre': 'If you do these things nothing will stop you',
+                'cours-12-titre': '05 Types of destiny connections and their importance',
+                'cours-13-titre': 'Why your impact is not manifested despite prayers and fasting',
+                'cours-14-titre': '03 Reasons why Satan fights your prayer life',
+                'cours-15-titre': 'The process of friendship, engagement and marriage',
+                'cours-16-titre': 'How a child of God should wait for their blessing',
+                'cours-17-titre': 'The things that will make you win',
+                'cours-18-titre': 'How to win the invisible battles of my destiny',
+                'cours-19-titre': 'When healed but still afraid to love'
+            },
+            es: {
+                'nav-home': 'Inicio',
+                'nav-contact': 'Contacto',
+                'breadcrumb-home': 'Inicio',
+                'breadcrumb-current': 'Biblioteca de Aprendizaje',
+                'hero-badge': 'Biblioteca de Aprendizaje',
+                'hero-title': 'Explora nuestras Enseñanzas',
+                'hero-subtitle': 'Temas profundos para nutrir tu espíritu y transformar tu vida espiritual. Elige un curso y comienza a leer.',
+                'read-btn': 'Comenzar a leer',
+                'footer-title': 'Mantente conectado con nosotros',
+                'cours-1-titre': '07 Precios a pagar por una gran unción',
+                'cours-2-titre': '07 Cosas que matan tu vida de oración',
+                'cours-3-titre': 'Lo que impide la respuesta a las oraciones',
+                'cours-4-titre': 'Claves de longevidad en el destino',
+                'cours-5-titre': '05 Hábitos matutinos que cambiarán tus resultados',
+                'cours-6-titre': 'Los 05 niveles de consagración',
+                'cours-7-titre': 'Los peligros de dirigir sin ser transformado',
+                'cours-8-titre': 'Las 10 batallas para un ministerio floreciente',
+                'cours-9-titre': 'Formas de invertir en tu vida espiritual este año',
+                'cours-10-titre': '05 Cosas para desarrollar lo profético',
+                'cours-11-titre': 'Si haces estas cosas nada te detendrá',
+                'cours-12-titre': '05 Tipos de conexiones de destino y su importancia',
+                'cours-13-titre': 'Por qué tu impacto no se manifiesta a pesar de oraciones y ayunos',
+                'cours-14-titre': '03 Razones por las que Satanás combate tu vida de oración',
+                'cours-15-titre': 'El proceso de amistad, compromiso y matrimonio',
+                'cours-16-titre': 'Cómo un hijo de Dios debe esperar su bendición',
+                'cours-17-titre': 'Las cosas que te harán ganar',
+                'cours-18-titre': 'Cómo ganar las batallas invisibles de mi destino',
+                'cours-19-titre': 'Cuando sanado pero aún con miedo de amar'
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'fr';
+
+        function applyLanguage(lang) {
+            const texts = translations[lang];
+            if (!texts) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (texts[key] !== undefined) {
+                    el.textContent = texts[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.querySelector(`.lang-btn[data-lang="${lang}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            localStorage.setItem('lang', lang);
+            currentLang = lang;
+        }
+
+        function setLanguage(lang) {
+            if (lang === currentLang) return;
+            applyLanguage(lang);
+        }
+
+        // ============================================
+        // ANIMATIONS AU SCROLL
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            applyLanguage(currentLang);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>

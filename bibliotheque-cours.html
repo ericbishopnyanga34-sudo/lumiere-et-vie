@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Bibliothèque d'Apprentissage | Lumière et Vie</title>
+    <meta name="description" content="Explorez nos enseignements approfondis pour votre croissance spirituelle.">
+    
+    <!-- POLICES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- TAILWIND CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        lecture: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#7C3AED',
+                        primaryLight: '#A78BFA',
+                        primaryLighter: '#DDD6FE',
+                        primaryBg: '#F5F3FF',
+                        blueAccent: '#6366F1',
+                        blueLight: '#818CF8',
+                        softBg: '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        #progress-bar {
+            transition: width 0.3s ease;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-content.active {
+            max-height: 10000px;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+
+        .declarations-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        .declarations-content.active {
+            max-height: 5000px;
+            opacity: 1;
+        }
+
+        .verse-box {
+            position: relative;
+            background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+            border-left: 4px solid #7C3AED;
+        }
+        .verse-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 80px;
+            color: #7C3AED;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .lang-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background-color: #7C3AED;
+            color: white;
+            font-weight: 600;
+        }
+        .lang-btn:not(.active):hover {
+            background-color: #DDD6FE;
+            color: #7C3AED;
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #7C3AED;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-softBg text-slate-900 font-lecture antialiased">
+
+    <!-- BARRE DE PROGRESSION -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-primaryLight to-primary w-0"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between border-b border-stone-200/80 sticky top-1 bg-softBg/90 backdrop-blur-sm z-40">
+        
+        <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-gradient-to-br from-primaryLight to-primary rounded-lg flex items-center justify-center shadow-md">
+                <i class="fas fa-book-open text-white text-lg"></i>
+            </div>
+            <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wider text-slate-900">
+                LUMIÈRE <span class="text-primary">&</span> VIE
+            </span>
+        </a>
+
+        <div class="flex items-center gap-4 sm:gap-6">
+            <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-stone-500">
+                <a href="index.html" class="nav-link hover:text-slate-900" data-i18n="nav-home">Accueil</a>
+                <a href="bibliotheque-info.html" class="nav-link active text-slate-900" data-i18n="nav-library">Bibliothèque</a>
+                <a href="contact.html" class="nav-link hover:text-slate-900" data-i18n="nav-contact">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-1 bg-gray-50 rounded-full p-1 shadow-inner border-l border-stone-200/60 pl-2 sm:pl-3">
+                <button class="lang-btn active px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                <button class="lang-btn px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn px-3 py-1.5 rounded-full text-xs uppercase font-semibold tracking-widest" data-lang="es" onclick="setLanguage('es')">ES</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div id="cours-container">
+            <div class="text-center py-20">
+                <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                <p class="text-stone-500" data-i18n="loading">Chargement du cours...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-200/80 py-8 bg-white/50 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs font-medium text-stone-400 tracking-widest uppercase mb-4" data-i18n="footer-title">
+                Restez connecté avec nous
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 flex-wrap">
+                <a href="https://wa.me/237690185009" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fab fa-whatsapp text-xl mr-3"></i> WhatsApp
+                </a>
+                <a href="https://facebook.com/missionnairenyanga" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#1877F2] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fab fa-facebook-f text-xl mr-3"></i> Facebook
+                </a>
+                <a href="mailto:zacharienyangaleking@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-envelope text-xl mr-3"></i> Email
+                </a>
+            </div>
+
+            <p class="mt-6 text-xs text-stone-400">
+                &copy; 2026 <span class="font-semibold">LUMIÈRE &amp; VIE</span> — Tous droits réservés
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // MULTILINGUE
+        // ============================================
+        const translations = {
+            fr: {
+                'nav-home': 'Accueil',
+                'nav-library': 'Bibliothèque',
+                'nav-contact': 'Contact',
+                'loading': 'Chargement du cours...',
+                'not-found': 'Cours introuvable',
+                'not-available': 'Ce cours n\'est pas encore disponible.',
+                'back-library': 'Retour à la Bibliothèque',
+                'next-course': 'Cours suivant',
+                'declarations-title': 'Déclarations Prophétiques',
+                'declarations-hint': 'Cliquez pour afficher les déclarations',
+                'footer-title': 'Restez connecté avec nous'
+            },
+            en: {
+                'nav-home': 'Home',
+                'nav-library': 'Library',
+                'nav-contact': 'Contact',
+                'loading': 'Loading course...',
+                'not-found': 'Course not found',
+                'not-available': 'This course is not yet available.',
+                'back-library': 'Back to Library',
+                'next-course': 'Next course',
+                'declarations-title': 'Prophetic Declarations',
+                'declarations-hint': 'Click to view declarations',
+                'footer-title': 'Stay connected with us'
+            },
+            es: {
+                'nav-home': 'Inicio',
+                'nav-library': 'Biblioteca',
+                'nav-contact': 'Contacto',
+                'loading': 'Cargando curso...',
+                'not-found': 'Curso no encontrado',
+                'not-available': 'Este curso aún no está disponible.',
+                'back-library': 'Volver a la Biblioteca',
+                'next-course': 'Curso siguiente',
+                'declarations-title': 'Declaraciones Proféticas',
+                'declarations-hint': 'Haz clic para ver las declaraciones',
+                'footer-title': 'Mantente conectado con nosotros'
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'fr';
+
+        function getText(key) {
+            return translations[currentLang] && translations[currentLang][key] ? translations[currentLang][key] : translations.fr[key];
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = getText(key);
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.querySelector(`.lang-btn[data-lang="${lang}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+            localStorage.setItem('lang', lang);
+        }
+
+        function setLanguage(lang) {
+            if (lang === currentLang) return;
+            applyLanguage(lang);
+            // Recharger le cours courant avec la nouvelle langue (si applicable)
+            const urlParams = new URLSearchParams(window.location.search);
+            const coursId = urlParams.get('cours');
+            if (coursId && coursListe[coursId]) {
+                chargerCours(coursId);
+            }
+        }
+
+        // ============================================
+        // LISTE DES COURS
+        // ============================================
+        const coursListe = {
+            'prix-onction': 'cours-1-prix-onction.json',
+            'vie-de-priere': 'cours-2-vie-de-priere.json',
+            'exaucement-prieres': 'cours-3-exaucement-prieres.json',
+            'cles-longevite': 'cours-4-cles-longevite.json',
+            'habitudes-matinales': 'cours-5-habitudes-matinales.json',
+            'niveaux-consecration': 'cours-6-niveaux-consecration.json',
+            'dangers-diriger': 'cours-7-dangers-diriger.json',
+            'batailles-ministere': 'cours-8-batailles-ministere.json',
+            'investir-spirituel': 'cours-9-investir-spirituel.json',
+            'developper-prophetic': 'cours-10-developper-prophetic.json',
+            'rien-t-arreter': 'cours-11-rien-t-arreter.json',
+            'connexion-destinee': 'cours-12-connexion-destinee.json',
+            'impact-manifestation': 'cours-13-impact-manifestation.json',
+            'satan-combat-priere': 'cours-14-satan-combat-priere.json',
+            'amitie-fiancailles-mariage': 'cours-15-amitie-fiancailles-mariage.json',
+            'attendre-benediction': 'cours-16-attendre-benediction.json',
+            'choses-gagner': 'cours-17-choses-gagner.json',
+            'batailles-invisibles': 'cours-18-batailles-invisibles.json',
+            'peur-d-aimer': 'cours-19-peur-d-aimer.json'
+        };
+        
+        const coursOrdre = [
+            'prix-onction', 'vie-de-priere', 'exaucement-prieres', 'cles-longevite',
+            'habitudes-matinales', 'niveaux-consecration', 'dangers-diriger', 'batailles-ministere',
+            'investir-spirituel', 'developper-prophetic', 'rien-t-arreter', 'connexion-destinee',
+            'impact-manifestation', 'satan-combat-priere', 'amitie-fiancailles-mariage',
+            'attendre-benediction', 'choses-gagner', 'batailles-invisibles', 'peur-d-aimer'
+        ];
+
+        // ============================================
+        // FONCTION POUR AFFICHER LE COURS
+        // ============================================
+        function afficherCours(coursData, coursId) {
+            const container = document.getElementById('cours-container');
+            
+            let sectionsHTML = '';
+            coursData.sections.forEach((section, index) => {
+                sectionsHTML += `
+                    <div class="bg-white rounded-2xl shadow-md mb-5 overflow-hidden">
+                        <button onclick="toggleSection('section${index}')" class="w-full flex items-center justify-between p-6 md:p-7 hover:bg-primaryBg transition-colors">
+                            <div class="flex items-center space-x-4">
+                                <span class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center font-bold text-white flex-shrink-0">${index + 1}</span>
+                                <h2 class="font-editorial text-lg md:text-xl font-semibold text-slate-900 text-left">${section.titre}</h2>
+                            </div>
+                            <i class="fas fa-chevron-down accordion-icon text-primary"></i>
+                        </button>
+                        <div id="section${index}" class="accordion-content">
+                            <div class="p-6 md:p-7 pt-0">
+                                <p class="text-stone-600 leading-relaxed mb-4 whitespace-pre-line">${section.texte}</p>
+                                ${section.verset ? `<div class="verse-box rounded-xl p-5 mb-3">
+                                    <p class="text-slate-900 italic">${section.verset}</p>
+                                    <p class="text-primary font-semibold mt-2 text-right text-sm">— ${section.reference}</p>
+                                </div>` : ''}
+                                ${section.conclusion ? `<p class="text-stone-600 leading-relaxed font-medium">${section.conclusion}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            let declarationsHTML = '';
+            if (coursData.declarations) {
+                coursData.declarations.forEach(declaration => {
+                    declarationsHTML += `
+                        <div class="bg-white rounded-xl p-5 flex items-start space-x-3">
+                            <i class="fas fa-check-circle text-primary mt-1"></i>
+                            <p class="text-slate-700 leading-relaxed">${declaration}</p>
+                        </div>
+                    `;
+                });
+            }
+            
+            const currentIndex = coursOrdre.indexOf(coursId);
+            const nextCoursId = currentIndex < coursOrdre.length - 1 ? coursOrdre[currentIndex + 1] : null;
+            
+            let navigationHTML = `
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12">
+                    <a href="bibliotheque-info.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-200 text-slate-700 font-semibold rounded-full hover:bg-gray-300 transition-all duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i> ${getText('back-library')}
+                    </a>
+            `;
+            
+            if (nextCoursId) {
+                navigationHTML += `
+                    <a href="bibliotheque-cours.html?cours=${nextCoursId}" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition-all duration-300 shadow-md hover:shadow-lg">
+                        ${getText('next-course')} <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                `;
+            }
+            
+            navigationHTML += `</div>`;
+            
+            container.innerHTML = `
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center px-4 py-2 bg-primaryBg rounded-full mb-6">
+                        <i class="fas fa-book-open text-primary mr-2"></i>
+                        <span class="text-sm font-medium text-primary">Cours ${coursData.numero}</span>
+                    </div>
+                    <h1 class="font-editorial text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">${coursData.titre}</h1>
+                    ${coursData.sousTitre ? `<p class="text-stone-500 text-lg italic mb-8">${coursData.sousTitre}</p>` : ''}
+                    <div class="verse-box rounded-2xl p-8 md:p-10 text-left max-w-3xl mx-auto">
+                        <p class="text-xl md:text-2xl text-slate-900 italic leading-relaxed">${coursData.versetCle.texte}</p>
+                        <p class="text-primary font-semibold mt-4 text-right">— ${coursData.versetCle.reference}</p>
+                    </div>
+                    <p class="text-stone-600 leading-relaxed max-w-3xl mx-auto mt-8">${coursData.introduction}</p>
+                </div>
+                ${sectionsHTML}
+                ${coursData.declarations ? `
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden mt-8">
+                    <button onclick="toggleDeclarations()" class="w-full flex items-center justify-between p-6 md:p-8 bg-gradient-to-r from-primaryBg to-primaryLighter/30 hover:from-primaryLighter/50 hover:to-primaryBg transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-fire text-white text-xl"></i>
+                            </div>
+                            <div class="text-left">
+                                <h2 class="font-editorial text-lg md:text-xl font-bold text-slate-900">${getText('declarations-title')}</h2>
+                                <p class="text-sm text-primary">${getText('declarations-hint')}</p>
+                            </div>
+                        </div>
+                        <i id="declarations-icon" class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div id="declarations-content" class="declarations-content">
+                        <div class="p-6 md:p-8 bg-primaryBg space-y-4">${declarationsHTML}</div>
+                    </div>
+                </div>` : ''}
+                ${navigationHTML}
+            `;
+            
+            window.scrollTo(0, 0);
+        }
+        
+        function chargerCours(coursId) {
+            const fichierJSON = coursListe[coursId];
+            const container = document.getElementById('cours-container');
+            
+            if (!fichierJSON) {
+                container.innerHTML = `<div class="text-center py-20">
+                    <i class="fas fa-book-open text-6xl text-primaryLight opacity-50 mb-6"></i>
+                    <h1 class="font-editorial text-3xl font-bold text-slate-900 mb-4">${getText('not-found')}</h1>
+                    <p class="text-stone-500 mb-8">${getText('not-available')}</p>
+                    <a href="bibliotheque-info.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition">
+                        <i class="fas fa-arrow-left mr-2"></i> ${getText('back-library')}
+                    </a>
+                </div>`;
+                return;
+            }
+            
+            fetch(`data/${fichierJSON}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Fichier introuvable');
+                    return response.json();
+                })
+                .then(data => afficherCours(data, coursId))
+                .catch(error => {
+                    container.innerHTML = `<div class="text-center py-20">
+                        <i class="fas fa-book-open text-6xl text-primaryLight opacity-50 mb-6"></i>
+                        <h1 class="font-editorial text-3xl font-bold text-slate-900 mb-4">${getText('not-found')}</h1>
+                        <p class="text-stone-500 mb-8">${getText('not-available')}</p>
+                        <a href="bibliotheque-info.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> ${getText('back-library')}
+                        </a>
+                    </div>`;
+                });
+        }
+        
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const button = content.previousElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate');
+        }
+        
+        function toggleDeclarations() {
+            const content = document.getElementById('declarations-content');
+            const icon = document.getElementById('declarations-icon');
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate');
+        }
+        
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            applyLanguage(currentLang);
+            const urlParams = new URLSearchParams(window.location.search);
+            const coursId = urlParams.get('cours');
+            if (coursId && coursListe[coursId]) {
+                chargerCours(coursId);
+            } else if (coursId) {
+                document.getElementById('cours-container').innerHTML = `<div class="text-center py-20">
+                    <i class="fas fa-book-open text-6xl text-primaryLight opacity-50 mb-6"></i>
+                    <h1 class="font-editorial text-3xl font-bold text-slate-900 mb-4">${getText('not-found')}</h1>
+                    <a href="bibliotheque-info.html" class="inline-flex items-center px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition">
+                        <i class="fas fa-arrow-left mr-2"></i> ${getText('back-library')}
+                    </a>
+                </div>`;
+            } else {
+                window.location.href = 'bibliotheque-info.html';
+            }
+        });
+    </script>
+    
+</body>
+</html>

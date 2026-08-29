@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapitre 3 : Doctrines Chrétiennes - École de Fondation">
+    <title>Doctrines Chrétiennes - Chapitre 3</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal': {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                            400: '#A78BFA',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                            800: '#5B21B6',
+                            900: '#4C1D95',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'Georgia', 'serif'],
+                        'body': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #FAF9FF;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        /* Barre de progression */
+        #progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        /* Sections accordéon */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .accordion-content.active {
+            max-height: 20000px;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+        
+        /* Encadré verset */
+        .verse-box {
+            position: relative;
+            background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+            border-left: 4px solid #8B5CF6;
+        }
+        
+        .verse-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 80px;
+            color: #8B5CF6;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        /* Cartes */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(107, 70, 230, 0.15);
+        }
+        
+        /* Citation spéciale */
+        .special-quote {
+            background: linear-gradient(135deg, #F5F3FF, #DDD6FE);
+            border: 2px solid #C4B5FD;
+            border-radius: 1rem;
+            position: relative;
+        }
+        
+        .special-quote::before {
+            content: '\201C';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 60px;
+            color: #8B5CF6;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    
+    <!-- ===== BARRE DE PROGRESSION ===== -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-royal-400 to-royal-600 w-0"></div>
+    </div>
+    
+    <!-- ===== HEADER ===== -->
+    <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Retour -->
+                <a href="../foundation-info.html" class="text-royal-600 hover:text-royal-800 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span class="hidden sm:inline">Retour aux chapitres</span>
+                    <span class="sm:hidden">Retour</span>
+                </a>
+                
+                <!-- Titre du chapitre -->
+                <div class="text-center">
+                    <span class="text-sm font-medium text-royal-500">Chapitre 3</span>
+                </div>
+                
+                <!-- Bouton tout déplier -->
+                <button onclick="toggleAllSections()" id="toggle-all-btn" class="text-royal-600 hover:text-royal-800 transition-colors">
+                    <i class="fas fa-expand-alt mr-2"></i>
+                    <span class="hidden sm:inline" id="toggle-all-text">Tout déplier</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        
+        <!-- ===== EN-TÊTE DU CHAPITRE ===== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center px-4 py-2 bg-royal-100 rounded-full mb-6">
+                <i class="fas fa-scroll text-royal-600 mr-2"></i>
+                <span class="text-sm font-medium text-royal-700">Chapitre 3</span>
+            </div>
+            
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-royal-900 mb-6">
+                DOCTRINES CHRÉTIENNES
+            </h1>
+            
+            <!-- Introduction -->
+            <div class="bg-royal-50 rounded-2xl p-6 max-w-3xl mx-auto">
+                <p class="text-royal-800 leading-relaxed">
+                    Dans cette Classe, nous couvrirons les éléments suivants :
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    <div class="bg-white rounded-lg p-3 text-sm text-royal-700">1. Suprématie de la Bible</div>
+                    <div class="bg-white rounded-lg p-3 text-sm text-royal-700">2. Vivre dans Deux Mondes</div>
+                    <div class="bg-white rounded-lg p-3 text-sm text-royal-700">3. Que sont les Doctrines ?</div>
+                    <div class="bg-white rounded-lg p-3 text-sm text-royal-700">4. Doctrines Chrétiennes Clés</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 1 : LA SUPRÉMATIE DE LA BIBLE ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section1')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-book-bible text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        La Suprématie de la Bible
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section1" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        La Bible contient la Parole de Dieu et ne sera jamais mise à jour ni démodée. Elle est <strong>infaillible</strong>, <strong>sans contradictions</strong> et <strong>complète</strong>.
+                    </p>
+                    
+                    <!-- Citation spéciale -->
+                    <div class="special-quote p-8 mt-6">
+                        <h3 class="font-bold text-royal-900 mb-4">La Parole de Dieu selon le Missionnaire Zacharie Nyanga :</h3>
+                        <p class="text-royal-800 leading-relaxed italic">
+                            « La Parole est ce message de Dieu qui révèle ou communique ses œuvres, sa volonté, ses pensées, ses plans, ses buts et ses activités ; pour amener les hommes à entrer ou promouvoir la communion avec Lui dans l'amour.
+                        </p>
+                        <p class="text-royal-800 leading-relaxed italic mt-3">
+                            C'est Son message de vérité avec le contenu et le pouvoir de bâtir Son image dans la vie des auditeurs d'où son ministère de transformation. Son contenu est l'incarnation des révélations, des dispositions, des perfections et des instructions du Christ.
+                        </p>
+                        <p class="text-royal-800 leading-relaxed italic mt-3">
+                            C'est utile pour la doctrine, pour la réprimande, pour la correction, pour l'instruction ou la formation à la justice. »
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 2 : VIVRE DANS DEUX MONDES ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section2')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-globe-americas text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Vivre dans Deux Mondes
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section2" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        En tant que Chrétien, vous avez été transféré dans le Royaume de Dieu. Vous n'êtes pas en transit. Vous avez été transporté avec succès dans le Royaume de Dieu à l'instant où vous avez reçu le salut. Vous y êtes maintenant. Pas quand vous arriverez au Paradis.
+                    </p>
+                    
+                    <div class="verse-box rounded-xl p-6 mb-6">
+                        <p class="text-royal-900 italic">
+                            "Qui nous a délivrés de la puissance des ténèbres et nous a transportés dans le royaume du Fils de son amour."
+                        </p>
+                        <p class="text-royal-600 font-semibold mt-3 text-right">— Colossiens 1:13</p>
+                    </div>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Le Ciel fait partie du Royaume de Dieu et a un emplacement défini, mais pendant que vous êtes ici sur terre, vous êtes dans la partie du Royaume de Dieu établi sur la terre et dirigé par Jésus, appelé le <strong>Royaume des Cieux</strong>.
+                    </p>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Dans ce Royaume, il y a un Roi et il y a des règles ou une constitution à respecter. Votre connaissance de ceux-ci vous aidera à fonctionner le plus efficacement possible.
+                    </p>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-8">
+                        Vous vivez maintenant dans deux mondes : un monde spirituel et un monde physique. Mais en tant que membre du Royaume Spirituel de Dieu, vous avez l'autorité de dominer le monde physique et de ne pas être soumis à ses limites.
+                    </p>
+                    
+                    <!-- Versets à lire -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 mb-4 flex items-center">
+                            <i class="fas fa-book-reader text-royal-600 mr-2"></i>
+                            Écritures pour plus de lumière
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Jean 8:23</strong> - "Vous êtes d'en bas ; moi, je suis d'en haut."</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Jean 18:36</strong> - "Mon royaume n'est pas de ce monde."</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Romains 12:2</strong> - "Ne vous conformez pas au siècle présent..."</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Jean 15:19</strong> - "Vous n'êtes pas du monde..."</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Colossiens 3:1-2</strong> - "Cherchez les choses d'en haut..."</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800"><strong>Hébreux 12:22</strong> - "Vous vous êtes approchés de la montagne de Sion..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 3 : QUE SONT LES DOCTRINES ? ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section3')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-question text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Que sont les Doctrines et pourquoi sont-elles importantes ?
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section3" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <div class="bg-royal-50 rounded-xl p-6 mb-6">
+                        <h3 class="font-bold text-royal-900 mb-3">Définition :</h3>
+                        <p class="text-royal-800 leading-relaxed">
+                            Une doctrine est un principe reconnaissable de croyances, d'enseignement, de valeurs ou d'instructions auquel un groupe de personnes adhère, accepte, enseigne et pratique.
+                        </p>
+                    </div>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-4">
+                        Dans le Christianisme, nos Doctrines sont basées sur et révélées dans les Écritures. Nous n'avons pas de doctrines ou formons des Doctrines à partir de croyances humaines, de cultures, de normes de société, d'hypothèses, d'expériences mentales ou humaines.
+                    </p>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-4">
+                        Nos Doctrines sont de Dieu et nous fournissent un modèle solide, inébranlable et éprouvé à suivre, basé sur la Parole infaillible et indestructible de Dieu.
+                    </p>
+                    
+                    <p class="text-royal-800 leading-relaxed mb-4">
+                        Les Doctrines sont transférables par l'enseignement, par l'exemple et en étant nourries par ceux qui sont désignés par Dieu pour le faire (Philippiens 3:17, Philippiens 4:9).
+                    </p>
+                    
+                    <div class="bg-royal-100 rounded-xl p-5">
+                        <p class="text-royal-900">
+                            <i class="fas fa-shield-alt text-royal-600 mr-2"></i>
+                            Suivre le modèle qui nous est donné dans les Écritures nous protège également des doctrines erronées des hommes et des démons (1 Timothée 4:1).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 4 : DOCTRINES CHRÉTIENNES CLÉS ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section4')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-list-check text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Quelques Doctrines Chrétiennes Clés
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section4" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0 space-y-8">
+                    
+                    <!-- a) Doctrine de la Justice -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">a) Doctrine de la Justice</h3>
+                        
+                        <div class="verse-box rounded-xl p-5 mb-4">
+                            <p class="text-royal-900 italic">
+                                "Afin que, comme le péché a régné par la mort, ainsi la grâce régnât par la justice pour la vie éternelle, par Jésus-Christ notre Seigneur."
+                            </p>
+                            <p class="text-royal-600 font-semibold mt-2 text-right">— Romains 5:21</p>
+                        </div>
+                        
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            La Justice est un <strong>don</strong> (Romains 5:17) et une <strong>nature</strong> : la nature de Dieu qui est notre Père. Vous ne pouvez pas avoir plus de justice que ce que vous avez reçu lorsque vous êtes né de nouveau.
+                        </p>
+                        
+                        <p class="text-royal-800 leading-relaxed">
+                            Certains ont pensé à tort que vous pouvez devenir juste par des actes, mais la vérité est que vous ne pouvez faire de bonnes actions que lorsque vous êtes juste par nature ! Vous êtes juste maintenant et avez le pouvoir de faire les bonnes choses. Marchez dans l'Esprit (Galates 5:16).
+                        </p>
+                    </div>
+                    
+                    <!-- b) Hébreux 6:1-2 -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">b) Hébreux 6:1-2 - Doctrines fondamentales</h3>
+                        
+                        <!-- i) Repentance -->
+                        <div class="bg-white rounded-lg p-5 mb-4">
+                            <h4 class="font-bold text-royal-900 mb-3">i) La repentance des œuvres mortes</h4>
+                            <p class="text-royal-800 text-sm mb-2">Hébreux 9:12-14</p>
+                            <p class="text-royal-800 leading-relaxed">
+                                Il est essentiel de se rendre compte qu'on est justifié par la foi et non par les œuvres. Par le sang du Christ, notre conscience est purgée des œuvres mortes.
+                            </p>
+                        </div>
+                        
+                        <!-- ii) Foi en Dieu -->
+                        <div class="bg-white rounded-lg p-5 mb-4">
+                            <h4 class="font-bold text-royal-900 mb-3">ii) Foi en Dieu</h4>
+                            <p class="text-royal-800 text-sm mb-2">Hébreux 11:1-6 ; Romains 1:17 ; 2 Corinthiens 5:7</p>
+                            <p class="text-royal-800 leading-relaxed">
+                                La marche Chrétienne est une vie de foi. Nous marchons par la foi et non par la vue. Dieu a donné à chaque homme la mesure de foi (Romains 12:3).
+                            </p>
+                        </div>
+                        
+                        <!-- iii) Les Baptêmes -->
+                        <div class="bg-white rounded-lg p-5 mb-4">
+                            <h4 class="font-bold text-royal-900 mb-3">iii) Les Baptêmes</h4>
+                            <p class="text-royal-800 leading-relaxed mb-3">
+                                Le mot «baptiser» vient du Grec «baptizo» qui signifie «plonger complètement dans».
+                            </p>
+                            <div class="space-y-3">
+                                <div class="bg-royal-50 rounded-lg p-4">
+                                    <h5 class="font-bold text-royal-900">a) Baptême du Saint-Esprit (nouvelle naissance)</h5>
+                                    <p class="text-sm text-royal-600">1 Corinthiens 12:13 ; Éphésiens 4:4-5</p>
+                                </div>
+                                <div class="bg-royal-50 rounded-lg p-4">
+                                    <h5 class="font-bold text-royal-900">b) Baptême d'eau</h5>
+                                    <p class="text-sm text-royal-600">Romains 6:3-5 ; 1 Pierre 3:21</p>
+                                    <p class="text-royal-800 text-sm mt-2">Immersion complète, signe de foi montrant notre identification à la mort, l'enterrement et la résurrection de Christ.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- iv) Imposition des Mains -->
+                        <div class="bg-white rounded-lg p-5 mb-4">
+                            <h4 class="font-bold text-royal-900 mb-3">iv) Imposition des Mains</h4>
+                            <p class="text-royal-800 leading-relaxed mb-3">
+                                L'imposition des mains consiste à conférer une bénédiction divine ou un avantage surnaturel.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="bg-royal-50 rounded-lg p-3 text-sm text-royal-800">• Guérison (Marc 16:18)</div>
+                                <div class="bg-royal-50 rounded-lg p-3 text-sm text-royal-800">• Saint-Esprit (Actes 19:6)</div>
+                                <div class="bg-royal-50 rounded-lg p-3 text-sm text-royal-800">• Dons spirituels (1 Timothée 4:14)</div>
+                                <div class="bg-royal-50 rounded-lg p-3 text-sm text-royal-800">• Ordination (Actes 13:1-3)</div>
+                            </div>
+                        </div>
+                        
+                        <!-- v) Résurrection -->
+                        <div class="bg-white rounded-lg p-5 mb-4">
+                            <h4 class="font-bold text-royal-900 mb-3">v) Résurrection d'entre les Morts</h4>
+                            <p class="text-royal-800 text-sm mb-2">Jean 5:28-29 ; 1 Thessaloniciens 4:13-16</p>
+                            <p class="text-royal-800 leading-relaxed">
+                                Christ a aboli la mort (2 Timothée 1:2-10). L'homme est un être spirituel et ne s'éteint pas lorsqu'il meurt. Nous croyons à la résurrection des morts.
+                            </p>
+                        </div>
+                        
+                        <!-- vi) Jugement Éternel -->
+                        <div class="bg-white rounded-lg p-5">
+                            <h4 class="font-bold text-royal-900 mb-3">vi) Jugement Éternel</h4>
+                            <div class="space-y-3">
+                                <div class="bg-royal-50 rounded-lg p-4">
+                                    <h5 class="font-bold text-royal-900">a) Jugement chrétien pour récompense</h5>
+                                    <p class="text-sm text-royal-600 mb-2">Romains 14:10 ; 1 Corinthiens 3:11-16</p>
+                                    <p class="text-royal-800 text-sm">Le Chrétien ne fait pas face au jugement pour être condamné. Aucune condamnation pour ceux qui sont en Christ (Romains 8:1).</p>
+                                </div>
+                                <div class="bg-royal-50 rounded-lg p-4">
+                                    <h5 class="font-bold text-royal-900">b) Jugement des non-croyants</h5>
+                                    <p class="text-sm text-royal-600 mb-2">Apocalypse 20:11-15</p>
+                                    <p class="text-royal-800 text-sm">Le Grand Trône Blanc pour ceux qui n'ont pas accepté Jésus-Christ.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- c) Sanctification -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">c) Doctrine de la Sanctification</h3>
+                        <p class="text-royal-800 text-sm mb-3">Hébreux 10:10 ; 1 Corinthiens 6:19 ; 1 Thessaloniciens 5:23</p>
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            Cela signifie «consécration» ou séparation pour un usage spécial. Elle comporte deux volets :
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4">
+                                <h5 class="font-bold text-royal-900">1. Séparation instantanée</h5>
+                                <p class="text-royal-800 text-sm">Lors de la nouvelle naissance, Dieu vous sépare du monde (1 Corinthiens 6:11).</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <h5 class="font-bold text-royal-900">2. Sanctification continue</h5>
+                                <p class="text-royal-800 text-sm">Par la Parole de Dieu (Romains 12:1-2) et le ministère du Saint-Esprit. Le monde est retiré du croyant.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- d) Sainteté -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">d) Doctrine sur la Sainteté</h3>
+                        <p class="text-royal-800 text-sm mb-3">1 Corinthiens 6:19 ; Hébreux 3:1</p>
+                        <p class="text-royal-800 leading-relaxed">
+                            La présence de Dieu confère la sainteté (Exode 3:5). Il vit en vous et cela vous rend saint. Votre corps est le temple du Saint-Esprit. Votre sainteté n'a rien à voir avec ce que vous avez fait, mais avec ce que Dieu a fait avec vous.
+                        </p>
+                    </div>
+                    
+                    <!-- e) Délivrance -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">e) Doctrine sur la Délivrance</h3>
+                        <p class="text-royal-800 text-sm mb-3">Colossiens 1:12-13</p>
+                        
+                        <div class="verse-box rounded-xl p-5 mb-4">
+                            <p class="text-royal-900 italic">
+                                "Jésus a vaincu et désarmé le pouvoir des ténèbres et l'a détruit... il a pris tout ce qu'ils avaient et qui avait de la valeur d'eux."
+                            </p>
+                            <p class="text-royal-600 font-semibold mt-2 text-right">— Colossiens 2:15</p>
+                        </div>
+                        
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            Nous <strong>«avons été»</strong> délivrés (au passé) du domaine de l'échec, de la peur, de la pauvreté, de la maladie. Pas «seront» délivrés. C'est déjà arrivé.
+                        </p>
+                        
+                        <p class="text-royal-800 leading-relaxed">
+                            Dieu nous a donné autorité sur Satan au nom de Jésus (Éphésiens 1:22, Philippiens 2:9-11). Nous pouvons chasser les démons (Marc 16:17). Un Chrétien n'a pas besoin d'être délivré du diable, il est supérieur au diable au nom de Jésus.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== NAVIGATION BAS DE PAGE ===== -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12">
+            <a href="saint-esprit.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-200 text-royal-800 font-semibold rounded-full hover:bg-gray-300 transition-all duration-300">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Chapitre précédent : Le Saint-Esprit
+            </a>
+            
+            <a href="../foundation-info.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-royal-600 text-white font-semibold rounded-full hover:bg-royal-700 transition-all duration-300 shadow-md hover:shadow-lg">
+                Terminer le parcours
+                <i class="fas fa-check-circle ml-2"></i>
+            </a>
+        </div>
+        
+    </main>
+    
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Fonction pour basculer une section
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const button = content.previousElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate');
+        }
+        
+        // Fonction pour tout déplier/replier
+        let allOpen = false;
+        function toggleAllSections() {
+            const sections = document.querySelectorAll('.accordion-content');
+            const icons = document.querySelectorAll('.accordion-icon');
+            const toggleText = document.getElementById('toggle-all-text');
+            
+            allOpen = !allOpen;
+            
+            sections.forEach(section => {
+                if (allOpen) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            icons.forEach(icon => {
+                if (allOpen) {
+                    icon.classList.add('rotate');
+                } else {
+                    icon.classList.remove('rotate');
+                }
+            });
+            
+            if (toggleText) {
+                toggleText.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
+            }
+        }
+        
+        // Barre de progression au scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        });
+    </script>
+    
+</body>
+</html>

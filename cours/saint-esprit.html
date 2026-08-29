@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chapitre 2 : Le Saint-Esprit - École de Fondation">
+    <title>Le Saint-Esprit - Chapitre 2</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal': {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                            400: '#A78BFA',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                            800: '#5B21B6',
+                            900: '#4C1D95',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'Georgia', 'serif'],
+                        'body': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #FAF9FF;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        /* Barre de progression */
+        #progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        /* Sections accordéon */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .accordion-content.active {
+            max-height: 10000px;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+        
+        /* Animation du devoir */
+        .devoir-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        
+        .devoir-content.active {
+            max-height: 3000px;
+            opacity: 1;
+        }
+        
+        /* Encadré verset */
+        .verse-box {
+            position: relative;
+            background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+            border-left: 4px solid #8B5CF6;
+        }
+        
+        .verse-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 80px;
+            color: #8B5CF6;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        /* Cartes */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(107, 70, 230, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    
+    <!-- ===== BARRE DE PROGRESSION ===== -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-royal-400 to-royal-600 w-0"></div>
+    </div>
+    
+    <!-- ===== HEADER ===== -->
+    <header class="sticky top-1 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Retour -->
+                <a href="../fondation-info.html" class="text-royal-600 hover:text-royal-800 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span class="hidden sm:inline">Retour aux chapitres</span>
+                    <span class="sm:hidden">Retour</span>
+                </a>
+                
+                <!-- Titre du chapitre -->
+                <div class="text-center">
+                    <span class="text-sm font-medium text-royal-500">Chapitre 2</span>
+                </div>
+                
+                <!-- Bouton tout déplier -->
+                <button onclick="toggleAllSections()" id="toggle-all-btn" class="text-royal-600 hover:text-royal-800 transition-colors">
+                    <i class="fas fa-expand-alt mr-2"></i>
+                    <span class="hidden sm:inline" id="toggle-all-text">Tout déplier</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        
+        <!-- ===== EN-TÊTE DU CHAPITRE ===== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center px-4 py-2 bg-royal-100 rounded-full mb-6">
+                <i class="fas fa-dove text-royal-600 mr-2"></i>
+                <span class="text-sm font-medium text-royal-700">Chapitre 2</span>
+            </div>
+            
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-royal-900 mb-6">
+                LE SAINT-ESPRIT
+            </h1>
+            
+            <!-- Verset clé -->
+            <div class="verse-box rounded-2xl p-8 md:p-10 text-left max-w-3xl mx-auto">
+                <p class="text-xl md:text-2xl text-royal-900 italic leading-relaxed">
+                    "Mais vous recevrez une puissance, le Saint-Esprit survenant sur vous, et vous serez mes témoins à Jérusalem, dans toute la Judée, dans la Samarie, et jusqu'aux extrémités de la terre."
+                </p>
+                <p class="text-royal-600 font-semibold mt-4 text-right">
+                    — Actes 1:8
+                </p>
+            </div>
+            
+            <!-- Thème et objectif -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                <div class="bg-royal-50 rounded-xl p-5">
+                    <h3 class="font-bold text-royal-900 mb-2 flex items-center justify-center">
+                        <i class="fas fa-book-open text-royal-600 mr-2"></i>
+                        Thème des Écritures
+                    </h3>
+                    <p class="text-royal-700">Jean 14:16-20 ; Actes 1:8</p>
+                </div>
+                <div class="bg-royal-50 rounded-xl p-5">
+                    <h3 class="font-bold text-royal-900 mb-2 flex items-center justify-center">
+                        <i class="fas fa-target text-royal-600 mr-2"></i>
+                        Objectif d'apprentissage
+                    </h3>
+                    <p class="text-royal-700 text-sm">Comprendre le ministère essentiel du Saint-Esprit dans la vie du chrétien</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 1 : QUELQUES FONDAMENTAUX IMPORTANTS ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section1')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-building-blocks text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Quelques Fondamentaux Importants
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section1" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0 space-y-6">
+                    
+                    <!-- Point 1 -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-3 flex items-center">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">1</span>
+                            Ministère non facultatif
+                        </h3>
+                        <p class="text-royal-800 leading-relaxed">
+                            Le ministère du Saint-Esprit n'est pas facultatif. Il n'est pas possible de vivre une vie Chrétienne réussie sans le Saint-Esprit. Dans Luc 24:49, notre Seigneur Jésus a ordonné aux disciples «de demeurer», c'est-à-dire d'attendre jusqu'à ce qu'ils soient dotés de la puissance d'en haut faisant référence au Saint-Esprit. Et cela s'est produit au jour de la Pentecôte comme nous le montre Actes 2:1.
+                        </p>
+                        <p class="text-royal-800 leading-relaxed mt-3">
+                            Le terme «Pentecôte» était le nom Grec d'une célébration juive (Lévitique 23:9-17) et marquait les 50 jours annuels de la fête des prémices. Ce n'est ni une fête du Nouveau Testament ni une fête chrétienne non plus. Ainsi, la convention commune d'utiliser le terme «pentecôtiste» pour décrire les Chrétiens et le Saint-Esprit est erroné et n'a aucun fondement scriptural.
+                        </p>
+                    </div>
+                    
+                    <!-- Point 2 -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-3 flex items-center">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">2</span>
+                            Le baptême du Saint-Esprit
+                        </h3>
+                        <p class="text-royal-800 leading-relaxed">
+                            Le baptême du Saint-Esprit se produit lorsqu'une personne naît de nouveau. C'est le Saint-Esprit qui vous baptise dans le Corps du Christ. (1 Corinthiens 12:13)
+                        </p>
+                    </div>
+                    
+                    <!-- Point 3 -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-3 flex items-center">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">3</span>
+                            Recevoir le Saint-Esprit
+                        </h3>
+                        <p class="text-royal-800 leading-relaxed">
+                            Un Chrétien doit alors recevoir le Saint-Esprit pour vivre en lui qui est l'expérience séparée de ce qui précède ; mais peut se produire au même moment. Nous discuterons de la manière de recevoir le Saint-Esprit plus tard dans ce cours.
+                        </p>
+                    </div>
+                    
+                    <!-- Point 4 -->
+                    <div class="bg-royal-50 rounded-xl p-6">
+                        <h3 class="font-bold text-royal-900 text-lg mb-3 flex items-center">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">4</span>
+                            La plénitude du Saint-Esprit
+                        </h3>
+                        <p class="text-royal-800 leading-relaxed">
+                            Lorsqu'Il prend sa demeure en vous, vous avez accès au plein avantage de sa personnalité et de son ministère. Ce que l'on appelle communément l'onction est en fait la puissance du Saint-Esprit. Et parce qu'Il vit en vous, vous n'avez absolument pas besoin ni ne pouvez recevoir une «double onction» ou plus d'onction parce que vous avez la plénitude du Saint-Esprit. Ce dont vous avez besoin, c'est de savoir activer ce que vous avez reçu et d'en être plein, de l'intérieur et non de l'extérieur.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 2 : QUI EST LE SAINT-ESPRIT ? ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section2')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-question-circle text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Qui est le Saint-Esprit ?
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section2" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0 space-y-4">
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-crown text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Le Saint-Esprit est lui-même Dieu. C'est lui qui procède du Père. Dans Jean 15:26, Jésus a dit : "Quand sera venu le consolateur, que je vous enverrai de la part du Père, l'Esprit de vérité, qui vient du Père, il rendra témoignage de moi."</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-water text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Première référence dans Genèse 1:2 «et l'esprit de Dieu se mouvait au-dessus des eaux». Il est l'exécuteur des intentions du Père.</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-presence text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">C'est lui qui communique la présence de Dieu. Dans Ésaïe 63:9-10, il était appelé l'Ange de sa présence. Il est le transporteur de la présence de Dieu.</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-home text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Le Père habite en nous par l'Esprit Saint (Éphésiens 2:22).</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-eye text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Étant un esprit, nous ne pouvons pas le voir avec les yeux optiques, mais nous pouvons expérimenter sa manifestation. Il a une personnalité et des émotions. Il peut être affligé (Éphésiens 4:30) et peut parler (Actes 13:2).</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-heart text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Il est le Consolateur (Jean 14:16, 26).</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-gavel text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Il réprouve le monde du péché, de la justice et du jugement (Jean 16:8).</p>
+                    </div>
+                    
+                    <div class="bg-royal-50 rounded-xl p-5 flex items-start space-x-3">
+                        <i class="fas fa-globe text-royal-600 mt-1"></i>
+                        <p class="text-royal-800">Il rend le salut possible pour tout homme (Joël 2:28) et baptise le croyant dans le Corps du Christ (1 Corinthiens 12:13).</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 3 : LE MINISTÈRE ESSENTIEL ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section3')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Le Ministère Essentiel du Saint-Esprit
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section3" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <div class="verse-box rounded-xl p-6 mb-6">
+                        <p class="text-royal-900 italic">
+                            "Mais vous recevrez une puissance, le Saint-Esprit survenant sur vous, et vous serez mes témoins à Jérusalem, dans toute la Judée, dans la Samarie, et jusqu'aux extrémités de la terre."
+                        </p>
+                        <p class="text-royal-600 font-semibold mt-3 text-right">— Actes 1:8</p>
+                    </div>
+                    <p class="text-royal-800 leading-relaxed">
+                        Lorsqu'un homme reçoit le Saint-Esprit, il a reçu la capacité dynamique de vivre la vie Chrétienne avec succès et d'être un témoin de Jésus.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 4 : SEPT SYNONYMES ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section4')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-400 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-synonym text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Sept Synonymes du Ministère du Saint-Esprit
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section4" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Le mot Grec «parakletos» signifie "celui appelé à vos côtés" et a les synonymes suivants :
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">1</span>
+                            <h3 class="font-bold text-royal-900">Consolateur</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">2</span>
+                            <h3 class="font-bold text-royal-900">Conseiller</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">3</span>
+                            <h3 class="font-bold text-royal-900">Aide</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">4</span>
+                            <h3 class="font-bold text-royal-900">Intercesseur</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">5</span>
+                            <h3 class="font-bold text-royal-900">Avocat</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">6</span>
+                            <h3 class="font-bold text-royal-900">Fortifiant</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover sm:col-span-2">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">7</span>
+                            <h3 class="font-bold text-royal-900">Réserve</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 5 : COMMENT RECEVOIR LE SAINT-ESPRIT ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section5')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-hands-praying text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Comment Recevoir le Saint-Esprit
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section5" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Chaque Chrétien peut et doit recevoir le Saint-Esprit. C'est la bénédiction du Père, et a été répandue sur toute chair (Actes 2:17). Il est l'un des dons cardinaux de Dieu à tous les hommes.
+                    </p>
+                    
+                    <div class="bg-royal-50 rounded-xl p-6 mb-6">
+                        <h3 class="font-bold text-royal-900 mb-4 flex items-center">
+                            <i class="fas fa-check-circle text-royal-600 mr-2"></i>
+                            Étapes pour recevoir
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800">1. Croyez simplement à l'Évangile (Actes 2:17)</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800">2. Recevez-Le par la foi (Galates 3:14)</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800">3. Dites avec révérence : «Au Nom de Jésus-Christ, j'ouvre mon cœur maintenant et je reçois le Saint-Esprit»</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="text-royal-800">4. Remerciez le Donneur ! Pendant que vous Le remerciez, vous pouvez être rempli de l'Esprit, parler en langues et prophétiser.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-royal-100 rounded-xl p-5">
+                        <p class="text-royal-900">
+                            <i class="fas fa-lightbulb text-royal-600 mr-2"></i>
+                            <strong>Note :</strong> Dans Actes 19:6, nous voyons un exemple de réception du Saint-Esprit par l'imposition des mains.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 6 : PARLER EN LANGUES ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section6')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-language text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Parler en Langues et ses Buts
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section6" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Lorsqu'un Chrétien a reçu le Saint-Esprit, l'un des avantages est qu'il reçoit la capacité de parler en langues (Marc 16:17).
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-royal-50 rounded-xl p-6">
+                            <h3 class="font-bold text-royal-900 mb-2 flex items-center">
+                                <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">1</span>
+                                Opérer à notre plus haut niveau de foi
+                            </h3>
+                            <p class="text-royal-800">Jude 1:20 - Vous vous édifiez, vous vous améliorez, vous vous promouvez.</p>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-6">
+                            <h3 class="font-bold text-royal-900 mb-2 flex items-center">
+                                <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">2</span>
+                                Dire des mystères
+                            </h3>
+                            <p class="text-royal-800">1 Corinthiens 14:2 - Les choses se passent en vous et pour vous.</p>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-6">
+                            <h3 class="font-bold text-royal-900 mb-2 flex items-center">
+                                <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">3</span>
+                                Glorifier Dieu
+                            </h3>
+                            <p class="text-royal-800">Actes 10:46 - Une langue de l'Esprit, non contaminée par les limitations terrestres.</p>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-6">
+                            <h3 class="font-bold text-royal-900 mb-2 flex items-center">
+                                <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold mr-3">4</span>
+                                Parler à Dieu
+                            </h3>
+                            <p class="text-royal-800">1 Corinthiens 14:2, 15 - Vous parlez directement avec Dieu, pas avec l'homme.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 7 : LES SEPT ESPRITS DE DIEU ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section7')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-800 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-crown text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Les Sept Esprits de Dieu
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section7" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0">
+                    <p class="text-royal-800 leading-relaxed mb-6">
+                        Dans Ésaïe 11:2, nous sommes introduits à une révélation remarquable sur le Saint-Esprit, exprimée en 7 caractéristiques du même Saint-Esprit. Cela ne signifie pas qu'il y a 7 Esprits mais se réfère aux multiples dimensions du Saint-Esprit.
+                    </p>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">A</span>
+                            <h3 class="font-bold text-royal-900">L'Esprit du Seigneur</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">B</span>
+                            <h3 class="font-bold text-royal-900">L'esprit de Sagesse</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">C</span>
+                            <h3 class="font-bold text-royal-900">L'esprit de Compréhension</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">D</span>
+                            <h3 class="font-bold text-royal-900">L'esprit du Conseil</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">E</span>
+                            <h3 class="font-bold text-royal-900">L'esprit de Puissance</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">F</span>
+                            <h3 class="font-bold text-royal-900">L'esprit de Connaissance</h3>
+                        </div>
+                        
+                        <div class="bg-royal-50 rounded-xl p-5 flex items-center space-x-3 card-hover">
+                            <span class="w-10 h-10 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold">G</span>
+                            <h3 class="font-bold text-royal-900">L'Esprit de la Crainte du Seigneur</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION 8 : LES DONS DU SAINT-ESPRIT ===== -->
+        <div class="bg-white rounded-2xl shadow-lg mb-6 overflow-hidden">
+            <button onclick="toggleSection('section8')" class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-royal-50 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-gift text-white text-xl"></i>
+                    </div>
+                    <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                        Les Dons du Saint-Esprit et les Dons Ministériels
+                    </h2>
+                </div>
+                <i class="fas fa-chevron-down accordion-icon text-royal-400"></i>
+            </button>
+            
+            <div id="section8" class="accordion-content">
+                <div class="p-6 md:p-8 pt-0 space-y-8">
+                    
+                    <!-- Dons spirituels -->
+                    <div>
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">a) Les dons du Saint-Esprit</h3>
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            Les dons du Saint-Esprit sont des dons donnés aux Chrétiens par le Saint-Esprit comme il le veut pour le bien commun et l'édification de l'Église (1 Corinthiens 12:8-10).
+                        </p>
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            Les fruits de l'Esprit mentionnés dans Galates 5:22 sont le fruit de l'esprit humain recréé, et non du Saint-Esprit. Lorsqu'un homme naît de nouveau, il reçoit un nouvel esprit, et ces fruits sont intrinsèques.
+                        </p>
+                        
+                        <div class="verse-box rounded-xl p-6 mb-4">
+                            <p class="text-royal-900 italic">
+                                Galates 5:22 «Mais le fruit de l'Esprit est l'Amour, la Joie, la Paix, la patience, la douceur, la bonté, la foi, la douceur, la tempérance».
+                            </p>
+                        </div>
+                        
+                        <p class="text-royal-800 leading-relaxed">
+                            Ce sont des attributs attendus qu'un Chrétien devrait manifester parce qu'il a reçu la nature et la capacité de les produire.
+                        </p>
+                    </div>
+                    
+                    <!-- Dons ministériels -->
+                    <div>
+                        <h3 class="font-bold text-royal-900 text-lg mb-4">b) Les dons ministériels</h3>
+                        <p class="text-royal-800 leading-relaxed mb-4">
+                            Le don ministériel ou fonction est un appel au service pour le Corps de Christ. Éphésiens 4:11 énumère 5 fonctions :
+                        </p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+                            <div class="bg-royal-50 rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-star text-royal-600 text-xl mb-2"></i>
+                                <h4 class="font-bold text-royal-900">Apôtre</h4>
+                            </div>
+                            <div class="bg-royal-50 rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-bullhorn text-royal-600 text-xl mb-2"></i>
+                                <h4 class="font-bold text-royal-900">Prophète</h4>
+                            </div>
+                            <div class="bg-royal-50 rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-globe text-royal-600 text-xl mb-2"></i>
+                                <h4 class="font-bold text-royal-900">Évangéliste</h4>
+                            </div>
+                            <div class="bg-royal-50 rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-heart text-royal-600 text-xl mb-2"></i>
+                                <h4 class="font-bold text-royal-900">Pasteur</h4>
+                            </div>
+                            <div class="bg-royal-50 rounded-xl p-4 text-center card-hover">
+                                <i class="fas fa-chalkboard-teacher text-royal-600 text-xl mb-2"></i>
+                                <h4 class="font-bold text-royal-900">Enseignant</h4>
+                            </div>
+                        </div>
+                        
+                        <p class="text-royal-800 leading-relaxed">
+                            Comme révélé dans Hébreux 5:4, ceux-ci sont par l'appel de Dieu. Ces fonctions ont la responsabilité de perfectionner, c'est-à-dire d'équiper les saints pour le travail du ministère.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== SECTION DEVOIR (MASQUÉE) ===== -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <button onclick="toggleDevoir()" class="w-full flex items-center justify-between p-6 md:p-8 bg-gradient-to-r from-royal-50 to-royal-100 hover:from-royal-100 hover:to-royal-200 transition-colors">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-royal-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-pen-fancy text-white text-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <h2 class="font-display text-xl md:text-2xl font-bold text-royal-900">
+                            Devoir du Chapitre 2
+                        </h2>
+                        <p class="text-sm text-royal-600">Cliquez pour afficher le conseil pratique</p>
+                    </div>
+                </div>
+                <i id="devoir-icon" class="fas fa-chevron-down text-royal-400"></i>
+            </button>
+            
+            <div id="devoir-content" class="devoir-content">
+                <div class="p-6 md:p-8 bg-royal-50">
+                    <h3 class="font-bold text-royal-900 text-lg mb-6 flex items-center">
+                        <i class="fas fa-tasks text-royal-600 mr-2"></i>
+                        Conseil Pratique
+                    </h3>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-start space-x-4">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
+                            <p class="text-royal-800 leading-relaxed">
+                                Parlez en langues abondamment chaque jour jusqu'au prochain cours.
+                            </p>
+                        </div>
+                        <div class="flex items-start space-x-4 mt-4">
+                            <span class="w-8 h-8 bg-royal-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
+                            <p class="text-royal-800 leading-relaxed">
+                                Notez les observations ou les changements que vous remarquez sur vous-même, ou des pensées et des directives spécifiques que vous avez reçues pendant que vous priez.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== NAVIGATION BAS DE PAGE ===== -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12">
+            <a href="nouvelle-creature.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-gray-200 text-royal-800 font-semibold rounded-full hover:bg-gray-300 transition-all duration-300">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Chapitre précédent
+            </a>
+            
+            <a href="doctrines-chretiennes.html" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 bg-royal-600 text-white font-semibold rounded-full hover:bg-royal-700 transition-all duration-300 shadow-md hover:shadow-lg">
+                Chapitre suivant : Doctrines Chrétiennes
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+    </main>
+    
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Fonction pour basculer une section
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const button = content.previousElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate');
+        }
+        
+        // Fonction pour tout déplier/replier
+        let allOpen = false;
+        function toggleAllSections() {
+            const sections = document.querySelectorAll('.accordion-content');
+            const icons = document.querySelectorAll('.accordion-icon');
+            const toggleText = document.getElementById('toggle-all-text');
+            
+            allOpen = !allOpen;
+            
+            sections.forEach(section => {
+                if (allOpen) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            icons.forEach(icon => {
+                if (allOpen) {
+                    icon.classList.add('rotate');
+                } else {
+                    icon.classList.remove('rotate');
+                }
+            });
+            
+            if (toggleText) {
+                toggleText.textContent = allOpen ? 'Tout replier' : 'Tout déplier';
+            }
+        }
+        
+        // Fonction pour basculer le devoir
+        function toggleDevoir() {
+            const content = document.getElementById('devoir-content');
+            const icon = document.getElementById('devoir-icon');
+            
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate');
+        }
+        
+        // Barre de progression au scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrollPercent + '%';
+        });
+    </script>
+    
+</body>
+</html>
